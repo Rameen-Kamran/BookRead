@@ -13,7 +13,7 @@ function Favorites() {
     <div className="container">
       <h2>Your Favorites</h2>
       {favorites.length === 0 ? (
-        <p>No favorites yet. Add some from Home or Search!</p>
+        <p>No favorites yet to show. Add some from Home or Search!</p>
       ) : (
         <div className="book-row">
           {favorites.map((book) => (

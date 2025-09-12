@@ -1,0 +1,14 @@
+.checkout-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.checkout-container form input,
+.checkout-container form textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+}

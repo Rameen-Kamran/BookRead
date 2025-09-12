@@ -1,68 +1,69 @@
 import './search.css';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import BookCard from '../components/BookCard';
-import { Link } from 'react-router-dom'; // Add this import
+import { Link } from 'react-router-dom';
+import { PRODUCTS_API_URL } from '../utils/urls';
 
 function Search() {
+  const [products, setProducts] = useState([]);
+  const [filtered, setFiltered] = useState([]);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const handleSearch = async (e) => {
+  useEffect(() => {
+    axios.get(PRODUCTS_API_URL)
+      .then(res => {
+        setProducts(res.data);
+        setFiltered(res.data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Error fetching products:', err);
+        setLoading(false);
+      });
+  }, []);
+
+  const handleSearch = (e) => {
     const value = e.target.value;
     setQuery(value);
-
-    if (value.trim() === '') {
-      setResults([]);
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const res = await axios.get(
-        `https://openlibrary.org/search.json?q=${encodeURIComponent(value)}`
-      );
-      const mapped = res.data.docs.slice(0, 20).map(book => ({
-        key: book.key,
-        title: book.title,
-        author: book.author_name?.[0] || 'Unknown',
-        cover: book.cover_i
-          ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg`
-          : 'https://via.placeholder.com/150x200?text=No+Cover'
-      }));
-      setResults(mapped);
-    } catch (err) {
-      setResults([]);
-    }
-    setLoading(false);
+    const filteredResults = products.filter(product =>
+      product.title.toLowerCase().includes(value.toLowerCase())
+    );
+    setFiltered(filteredResults);
   };
 
+  // ✅ JSX must be returned from the component
   return (
-    <div>
+    <div className="search-container">
       <input
         type="text"
-        placeholder="Search for books..."
+        placeholder="Search for products..."
         value={query}
         onChange={handleSearch}
       />
-      {loading && <p>Loading...</p>}
-      <div>
-        {query && !loading && results.length === 0 && <p>No books found.</p>}
-        {results.map(book => (
-          <Link
-            key={book.key}
-            to={`/details/${encodeURIComponent(book.key)}`}
-            style={{ textDecoration: 'none', color: 'inherit' }}
-          >
-            <BookCard
-              title={book.title}
-              author={book.author}
-              cover={book.cover}
-            />
-          </Link>
-        ))}
-      </div>
+
+      {loading ? (
+        <p>Loading...</p>
+      ) : filtered.length === 0 ? (
+        <p>No products found.</p>
+      ) : (
+        <div className="product-grid">
+          {filtered.map(product => (
+            <Link
+              key={product.id}
+              to={`/details/${encodeURIComponent(product.id)}`}
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
+              <BookCard
+                title={product.title}
+                author={product.category}
+                cover={product.image}
+              />
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

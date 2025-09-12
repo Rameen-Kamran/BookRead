@@ -1,20 +1,22 @@
-.book-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  justify-content: center;
-}
-
+/* =============== GRID CARD STYLE =============== */
 .book-card {
-  width: 180px;
-  background: #fff;
+  background: #f2f0f0;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   padding: 16px;
-  margin-bottom: 24px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   align-items: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  width: 180px;
+  min-height: 360px; /* grow with text */
+}
+
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .book-cover {
@@ -25,42 +27,110 @@
   margin-bottom: 12px;
 }
 
-.book-card:hover {
-  transform: scale(1.05);
-}
-
-
-
 .book-title {
   font-size: 14px;
+  font-weight: 600;
+  text-align: center;
   margin: 8px 0 4px;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .book-author {
   font-size: 12px;
   color: var(--muted);
+  text-align: center;
+  margin-bottom: 4px;
 }
 
-.book-status {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 2px 6px;
-  font-size: 12px;
-  background: var(--accent);
-  color: white;
-  border-radius: 4px;
+.book-price {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 8px;
 }
-.fav-btn {
-  margin-top: 8px;
-  padding: 6px 10px;
+
+/* Buttons inside card */
+.button-group {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  justify-content: center;
+  width: 100%;
+}
+
+.fav-btn, .cart-btn {
+  flex: 1;
+  padding: 6px 8px;
   font-size: 12px;
-  background: var(--accent);
-  color: white;
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.fav-btn {
+  background: rgb(169, 168, 216);
+  color: white;
 }
 
 .fav-btn:hover {
   background: #094f85;
+  transform: translateY(-2px);
+}
+
+.cart-btn {
+  background: #97abd5;
+  color: white;
+}
+
+.cart-btn:hover {
+  background: #435074;
+  transform: translateY(-2px);
+}
+
+/* =============== LIST VIEW STYLE =============== */
+/* container when in list view */
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* card turns horizontal in list view */
+.book-card.list {
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  min-height: auto;
+  padding: 12px;
+}
+
+.book-card.list .book-cover {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 0;
+  margin-right: 16px;
+}
+
+.book-card.list .text-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-card.list .book-title,
+.book-card.list .book-author,
+.book-card.list .book-price {
+  text-align: left;
+  margin: 4px 0;
+}
+
+/* buttons in list view sit at bottom left */
+.book-card.list .button-group {
+  justify-content: flex-start;
+  margin-top: 8px;
 }
