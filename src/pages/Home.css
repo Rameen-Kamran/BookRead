@@ -5,17 +5,17 @@
   justify-items: center;
   padding: 20px;
 }
-/* Container for all filters */
+
 .filters-container {
   display: flex;
   gap: 2rem;
   margin-bottom: 20px;
 }
 
-/* Price radios horizontally */
+
 .price-options {
   display: flex;
-  gap: 1rem; /* space between radios */
+  gap: 1rem; 
   align-items: center;
 }
 
